@@ -1,0 +1,7 @@
+# A file that is compared byte for byte, or run by another system, must check out exactly as it was made.
+* text=auto
+*.sh    text eol=lf
+*.patch -text
+*.diff  -text
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf

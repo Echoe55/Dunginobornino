@@ -1,0 +1,6 @@
+{
+  "comment": "What booting consists of, in order. Grows with the project; kit/tools/boot.py says what a step can be. Empty = every starter part in src/.",
+  "steps": [],
+  "not_started": ["launcher"],
+  "client": {"launch": "", "args": [], "process": ""}
+}

@@ -1,0 +1,8 @@
+aiohttp>=3.10        # the server
+cryptography>=43     # local HTTPS certificates
+pefile>=2024.8       # reads Windows executables
+capstone>=5.0        # disassembles
+psutil>=6            # finds running programs
+pillow>=10           # crops and scales screenshots
+pytest>=8            # tests
+pyobjc-framework-Quartz>=10; sys_platform == "darwin"    # finds windows on macOS

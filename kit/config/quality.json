@@ -1,0 +1,8 @@
+{
+  "comment": "Settings for kit/tools/code_quality.py. roots = our own code. content_dirs = where one hero / map / mode / item lives, one file or folder each; * is any one folder. aliases = other names the game uses for a content unit: {\"unit\": [\"internalName\"]}. exclude / separation_exempt = path regexes; code that is not ours goes in src/<part>/engine/.",
+  "roots": ["src", "kit"],
+  "content_dirs": ["src/*/content", "kit/starters/*/content"],
+  "aliases": {},
+  "exclude": ["/tests/", "/__pycache__/", "/node_modules/", "^src/[^/]+/engine/"],
+  "separation_exempt": []
+}

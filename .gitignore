@@ -1,0 +1,37 @@
+# Everything that stays on this computer: the game's location, downloaded tools, recordings (which hold login tokens), memory dumps, the
+# originals of changed game files, certificates, logs, and what testers send.
+/local/
+/.venv/
+/.claude/settings.local.json
+/.claude/worktrees/
+
+# In case any of it ends up elsewhere. Deleting a pushed file later does not remove it from the host's copy of the history.
+*.pak
+*.ucas
+*.utoc
+*.uasset
+*.umap
+*.upk
+*.vpk
+*.assets
+*.bundle
+*.unity3d
+*.pck
+*.swf
+*.apk
+*.exe
+*.dll
+*.bin
+*.dmp
+*.pcap
+*.pcapng
+*.har
+*.mitm
+*.pem
+*.key
+.env
+*.log
+
+__pycache__/
+.pytest_cache/
+node_modules/

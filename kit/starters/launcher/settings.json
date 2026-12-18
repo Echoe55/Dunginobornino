@@ -1,0 +1,20 @@
+{
+  "name": "My Custom Server",
+  "version": "0.1.0",
+  "notice": "A fan project. Not connected with the makers of the game.",
+  "game_version": "",
+  "ways_to_play": {
+    "online": {"enabled": false, "address": ""},
+    "join": {"enabled": true},
+    "host": {"enabled": true}
+  },
+  "default_way": "join",
+  "ports": [
+    {"name": "game", "protocol": "udp", "port": 7777}
+  ],
+  "detailed_logs": false,
+  "logs": [
+    {"from": "", "to": "server"},
+    {"from": "", "to": "game"}
+  ]
+}

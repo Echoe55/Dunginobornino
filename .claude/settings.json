@@ -1,0 +1,81 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(.venv/Scripts/python.exe kit/tools/doctor.py:*)",
+      "Bash(.venv/Scripts/python.exe kit/tools/check.py:*)",
+      "Bash(.venv/Scripts/python.exe kit/tools/code_quality.py:*)",
+      "Bash(.venv/Scripts/python.exe kit/tools/binstrings.py:*)",
+      "Bash(.venv/Scripts/python.exe kit/tools/game_files.py status)",
+      "Bash(.venv/bin/python kit/tools/doctor.py:*)",
+      "Bash(.venv/bin/python kit/tools/check.py:*)",
+      "Bash(.venv/bin/python kit/tools/code_quality.py:*)",
+      "Bash(.venv/bin/python kit/tools/binstrings.py:*)",
+      "Bash(.venv/bin/python kit/tools/game_files.py status)",
+      "Bash(.venv/Scripts/python.exe kit/tools/*)",
+      "Bash(.venv/bin/python kit/tools/*)",
+      "Bash(python kit/tools/*)",
+      "Bash(.venv/Scripts/python.exe src/*)",
+      "Bash(.venv/bin/python src/*)",
+      "Bash(python src/*)",
+      "Bash(.venv/Scripts/python.exe -*)",
+      "Bash(.venv/bin/python -*)",
+      "Bash(*tshark* -r *)",
+      "Bash(*mitmdump* -nr *)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File kit/setup.ps1 *--plan*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File kit/setup.ps1 *--list-games*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File kit/setup.ps1 *--inside-only*)",
+      "Bash(sh kit/setup.sh *--plan*)",
+      "Bash(sh kit/setup.sh *--list-games*)",
+      "Bash(sh kit/setup.sh *--inside-only*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(gh repo view:*)",
+      "Bash(curl *127.0.0.1*)",
+      "Bash(curl *localhost*)",
+      "PowerShell(.venv/Scripts/python.exe kit/tools/*)",
+      "PowerShell(.venv/Scripts/python.exe src/*)",
+      "PowerShell(.venv/Scripts/python.exe -*)",
+      "PowerShell(*tshark* -r *)",
+      "PowerShell(*mitmdump* -nr *)",
+      "PowerShell(git status:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git show:*)",
+      "PowerShell(git add:*)",
+      "PowerShell(git commit:*)",
+      "PowerShell(git push:*)"
+    ],
+    "ask": [
+      "Bash(sudo:*)",
+      "Bash(winget:*)",
+      "Bash(brew install:*)",
+      "PowerShell(winget:*)",
+      "Bash(*redirect.py apply*)",
+      "Bash(*redirect.py undo*)",
+      "Bash(*kit/setup*--only*)",
+      "PowerShell(*redirect.py apply*)",
+      "PowerShell(*redirect.py undo*)",
+      "PowerShell(*kit/setup*--only*)"
+    ],
+    "deny": [
+      "Edit(./local/backups/**)",
+      "Read(./local/certs/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/python.sh\" kit/tools/doctor.py", "timeout": 30}]}
+    ],
+    "PreToolUse": [
+      {"matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+       "hooks": [{"type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/python.sh\" kit/tools/guard.py", "timeout": 30}]}
+    ]
+  }
+}

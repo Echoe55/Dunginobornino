@@ -1,0 +1,8 @@
+{
+  "commit_and_push": true,
+  "keep_going": true,
+  "helper_agents": true,
+  "match_original": true,
+  "block_failing_commits": true,
+  "plain_language": true
+}
